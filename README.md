@@ -6,8 +6,19 @@ execute the original `BANDReco` / `goodNeutronEvent` and the actual Java
 selection, then reopen the Java HIPO output to verify serialization and links.
 
 **Start with the synthetic self-test below. It needs no private event data.**
-Real HIPO files, generated output, private site configuration, credentials and
+Real HIPO files, build and event output, private site configuration, credentials and
 the two main repositories are not included in this repository.
+
+## Coatjava review follow-up
+
+The [updated coatjava branch](https://github.com/Pabce/coatjava/tree/band-cpp-reconstruction-v2)
+records neutron selection in the existing hit status field. The documents
+below describe that update. The runnable harness in this repository uses the
+earlier revisions pinned below to reproduce the original comparison.
+
+- [One-page review notes](handover/BAND_STATUS_REVIEW.md) ([PDF](output/pdf/BAND-status-review.pdf))
+- [Hit status encoding, YAML settings and laser selection](docs/NEUTRON_INTERFACE.md)
+- [Proposed placement after the event builder](docs/CHAIN_PLACEMENT_PROPOSAL.md)
 
 ## Pinned implementations
 
@@ -17,8 +28,8 @@ the two main repositories are not included in this repository.
 | [C++ reference](https://github.com/Pabce/bandsoft_tools/tree/1749c49d5165a8b66e949607eb3b3176427ed04b) | `1749c49d5165a8b66e949607eb3b3176427ed04b` |
 
 The pins are in [`versions.json`](versions.json). Current C++ behavior governs
-the comparison, including differences from the 2022 technote. The Java port
-is opt-in and its neutron banks are provisional; this harness does not
+the comparison, including differences from the 2022 technote. The pinned Java port
+is opt-in and uses the original provisional neutron banks; this harness does not
 install CCDB assignments or activate a production reconstruction chain.
 
 ## Requirements and execution environment
